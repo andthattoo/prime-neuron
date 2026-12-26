@@ -4,6 +4,14 @@ Can a recurrent neuron learn to choose a modulus from its current state, using o
 
 **Yes, within a fixed arithmetic formula.** A neuron with two bits of recurrent state learned to route between four primes above one trillion. Small primes solved the same task. A classical two-neuron network ran about 1.9× faster on an Apple M1 Max, and composite moduli matched the prime banks in a separate test of expressiveness.
 
+## Three neurons sharing context
+
+The [delayed-digit experiment](results/delayed-v1/README.md) compares five ways to connect three two-bit cells. The state sum, learned weighted sum and dense RNN each learned the exact rule in 12 of 12 runs. Nine of 12 firing models succeeded. In seven of those nine, an odd number of spikes meant the character two positions back was a digit. An exhaustive check rules out three independent four-state cells under the same memory assumptions.
+
+Only 5 of the 45 exact models assigned a distinct neuron to each of the three positions from the start. In a [follow-up favoring fewer states per cell](results/delayed-compact-v1/README.md), that happened in 2 of 44 exact models.
+
+Replay a trained model in the checkout with `uv run --frozen python -m prime_neuron.delay_trace 7abz`.
+
 ## Try the saved models
 
 Use Python 3.11 and [uv](https://docs.astral.sh/uv/). NumPy is the only Python dependency.
@@ -28,7 +36,7 @@ Each digit in a model row shows its state after reading the character above it. 
 
 ## What the neuron learns
 
-The final experiment starts with `h = 0` and `count = 0`. For each token, the modular neuron computes
+The four-state experiment starts with `h = 0` and `count = 0`. For each token, the modular neuron computes
 
 ```python
 p = bank[(a * h + b) % 256]
@@ -56,6 +64,7 @@ We checked exact fits by exploring every reachable model and reference state pai
 2. [Learned routing](results/routed-count-v1/README.md) — learn which modulus to use and examine where short training strings leave ambiguity.
 3. [Trillion-scale moduli](results/wide-count-v1/README.md) — keep two bits of state, inspect failed fits and test composite replacements.
 4. [Four necessary states](results/four-count-v1/README.md) — prove the state requirement and compare correctness, rule identification, coverage and native inference time.
+5. [Delayed digit](results/delayed-v1/README.md) — trace individual neurons and silence broadcasts to test which messages matter.
 
 Each report links to the saved models, raw measurements and reproduction commands. Use fresh output directories under `runs/`. Reproducing the native benchmark requires `clang++` with C++17 support.
 

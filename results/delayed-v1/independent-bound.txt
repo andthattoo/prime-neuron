@@ -1,0 +1,1 @@
+5477 canonical cells, 15001503 pairs, zero compatible triples.
