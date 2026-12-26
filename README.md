@@ -1,5 +1,7 @@
 # Prime Neuron
 
+**[Latest design · Shared Event Memory](LATEST_DESIGN.md)**
+
 Can a recurrent neuron learn to choose a modulus from its current state, using only the final count for each training string?
 
 **Yes, within a fixed arithmetic formula.** A neuron with two bits of recurrent state learned to route between four primes above one trillion. Small primes solved the same task. A classical two-neuron network ran about 1.9× faster on an Apple M1 Max, and composite moduli matched the prime banks in a separate test of expressiveness.
@@ -12,9 +14,13 @@ Only 5 of the 45 exact models assigned a distinct neuron to each of the three po
 
 Replay a trained model in the checkout with `uv run --frozen python -m prime_neuron.delay_trace 7abz`.
 
+## Learning to read past events
+
+In the [associative recall study](results/recall-v1/README.md), 32 two-bit cells wrote snapshots into 1 KiB of memory. From final answers alone, discrete search found which cell, event and saved value to read. All five shared routers solved all 36 queries, including six held-out combinations. A 1,191-parameter Transformer also reached 100% on standard recall. Its accuracy on delayed and overwritten records depended on its positional bias.
+
 ## Try the saved models
 
-Use Python 3.11 and [uv](https://docs.astral.sh/uv/). NumPy is the only Python dependency.
+Use Python 3.11 and [uv](https://docs.astral.sh/uv/). The counting models require only NumPy. The Shared Event Memory training code uses `clang++` with C++17 support. Its Transformer comparisons use MLX on Apple silicon.
 
 ```sh
 git clone https://github.com/andthattoo/prime-neuron.git
@@ -65,6 +71,7 @@ We checked exact fits by exploring every reachable model and reference state pai
 3. [Trillion-scale moduli](results/wide-count-v1/README.md) — keep two bits of state, inspect failed fits and test composite replacements.
 4. [Four necessary states](results/four-count-v1/README.md) — prove the state requirement and compare correctness, rule identification, coverage and native inference time.
 5. [Delayed digit](results/delayed-v1/README.md) — trace individual neurons and silence broadcasts to test which messages matter.
+6. [Associative recall](results/recall-v1/README.md) — inspect learned memory addresses, exhaustive correctness checks and Transformer controls.
 
 Each report links to the saved models, raw measurements and reproduction commands. Use fresh output directories under `runs/`. Reproducing the native benchmark requires `clang++` with C++17 support.
 
