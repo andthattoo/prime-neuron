@@ -1,0 +1,5 @@
+arm,minimal_rules,represented_rules,configs,exact_configs,distinct_pairs,exact_code_assignments
+small,10363,10363,65536,355,65536,416
+large,10363,10363,65536,343,65536,410
+neural,10363,868,65536,49,7680,344
+composite,10363,10363,65536,407,65536,494
