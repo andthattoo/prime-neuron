@@ -1,6 +1,66 @@
 # Prime Neuron
 
-**[Latest design · Shared Event Memory](LATEST_DESIGN.md)**
+**[Latest tested design · Five tasks in one network](LATEST_DESIGN.md)**
+
+One recurrent network answers five questions about a binary string. **Only the modulus changes.** All five runs use the same input weights, recurrent weights and final yes/no readout. Choose the modulus once before the first bit.
+
+| Modulus | Question | Answer for `0110111` | Cell that holds the input history |
+|---|---|---|---|
+| 5 | Is the number of ones odd? | Yes | 1 |
+| 7 | Is the first bit one? | No | 2 |
+| 11 | Is the next-to-last bit one? | Yes | 3 |
+| 13 | Does `11` occur anywhere? | Yes | 2 |
+| 17 | Is the binary value divisible by three? | No | 3 |
+
+**Watch cell 2 on the same input.** Under 7, it remembers the first bit. Under 13, it enters state 0 when it sees consecutive ones and stays there.
+
+```text
+input         1 0 0 1 0 1 1
+cell 2 mod 7  1 1 1 1 1 1 1
+cell 2 mod 13 2 3 1 2 3 2 0
+```
+
+A [constrained search](prime_neuron/mod_tasks_solve.py) found these weights using final answers for the 126 nonempty strings of lengths 1–6. We supplied a start flag and required one cell to carry the input history under each modulus. The search chose which cells to reuse. The saved ten-cell model has four active cells and 136 stored scalars including zeros and moduli.
+
+We [checked every reachable transition](results/modulus-tasks-v1/structured/states.csv) against the target rules. The model is correct for **every nonempty binary string**, including strings with leading zeros. Direct joint search solved all five tasks in **0 of 30 runs**. With separate fits for all 120 assignments of tasks to primes, the constrained search found 20 exact solutions. Whether this approach improves compression or training efficiency remains open.
+
+[Experiment and limitations](results/modulus-tasks-v1/README.md) · [Saved weights](results/modulus-tasks-v1/structured/models.json) · [Verification code](prime_neuron/mod_tasks_audit.py)
+
+## Try it in plain Python
+
+This is the saved network with the six always-zero cells omitted. Each update keeps the low two bits of the nonnegative remainder. The flag `seen` tells the cells whether they have already read a bit.
+
+```python
+def classify(bits, p):
+    if not bits or set(bits) - {"0", "1"} or p not in (5, 7, 11, 13, 17):
+        raise ValueError("Expected a nonempty bit string and a supported modulus")
+    seen = a = b = c = 0
+    for bit in bits:
+        x = int(bit)
+        a = (((-116, 122)[x] + 125 * seen - 121 * a) % p) & 3
+        b = (((44, 19)[x] - 110 * seen + 106 * b) % p) & 3
+        c = (((-26, 65)[x] + 60 * seen - 86 * c) % p) & 3
+        seen = 1
+    return int(2 * a - 2 * b - c - 1 >= 0)
+
+print([classify("0110111", p) for p in (5, 7, 11, 13, 17)])  # [1, 0, 1, 1, 0]
+```
+
+To [trace](prime_neuron/mod_tasks_trace.py) the full checkpoint from a checkout, use Python 3.11 and [uv](https://docs.astral.sh/uv/). Omit `--modulus` to run all five passes.
+
+```sh
+uv run --frozen python -m prime_neuron.mod_tasks_trace 1001011 --modulus 7 --steps
+uv run --frozen python -m prime_neuron.mod_tasks_trace 1001011 --modulus 13 --steps
+uv run --frozen python -m unittest discover -s tests -p 'test_mod_tasks*.py'
+```
+
+## One task under five moduli
+
+Can changing the modulus change which connections a fixed neural network needs? In our [ten-neuron counting study](results/modulus-sharing-v1/README.md), nine of 30 networks learned the exact same counting rule under all five primes. In four of those nine, two connections traded roles. Cutting one broke the network under one prime, while cutting the other broke it under another. Three networks stayed correct even when we switched the prime at every character.
+
+The clipped integer RNN solved the task in all 30 runs. The composite bank solved it more often than the prime bank. We have evidence of different circuits in the same weights, with no demonstrated efficiency advantage from primality.
+
+## Choosing a modulus for counting
 
 Can a recurrent neuron learn to choose a modulus from its current state, using only the final count for each training string?
 
@@ -20,7 +80,7 @@ In the [associative recall study](results/recall-v1/README.md), 32 two-bit cells
 
 ## Try the saved models
 
-Use Python 3.11 and [uv](https://docs.astral.sh/uv/). The counting models require only NumPy. The Shared Event Memory training code uses `clang++` with C++17 support. Its Transformer comparisons use MLX on Apple silicon.
+Use Python 3.11 and [uv](https://docs.astral.sh/uv/). Replaying saved counting models requires only NumPy. Retraining the direct searches in both modulus studies requires `clang++` with C++17 support. The Shared Event Memory training code uses `clang++` with C++17 support. Its Transformer comparisons use MLX on Apple silicon.
 
 ```sh
 git clone https://github.com/andthattoo/prime-neuron.git
@@ -72,6 +132,8 @@ We checked exact fits by exploring every reachable model and reference state pai
 4. [Four necessary states](results/four-count-v1/README.md) — prove the state requirement and compare correctness, rule identification, coverage and native inference time.
 5. [Delayed digit](results/delayed-v1/README.md) — trace individual neurons and silence broadcasts to test which messages matter.
 6. [Associative recall](results/recall-v1/README.md) — inspect learned memory addresses, exhaustive correctness checks and Transformer controls.
+7. [One network under five moduli](results/modulus-sharing-v1/README.md) — train ten recurrent cells against the average counting loss and test which cells and connections each modulus needs.
+8. [Five tasks in one network](results/modulus-tasks-v1/README.md) — change the task by changing only the modulus. Compare direct training with a constrained search and certify the answers for every nonempty string.
 
 Each report links to the saved models, raw measurements and reproduction commands. Use fresh output directories under `runs/`. Reproducing the native benchmark requires `clang++` with C++17 support.
 
