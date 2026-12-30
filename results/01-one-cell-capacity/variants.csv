@@ -1,0 +1,13 @@
+arm,count_residue,tasks,named_triples,named_sets,unshared_ceiling
+prime,0,3,2,1,2
+prime,1,4,12,4,12
+prime,2,4,8,4,8
+composite,0,3,1,1,4
+composite,1,4,2,2,8
+composite,2,4,2,2,8
+bias,0,2,0,0,0
+bias,1,2,0,0,0
+bias,2,2,0,0,0
+independent,0,2,0,0,0
+independent,1,2,0,0,0
+independent,2,2,0,0,0

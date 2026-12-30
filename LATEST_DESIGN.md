@@ -1,23 +1,27 @@
-# Five tasks in one network
+# Experiment 1 — A two-bit recurrent cell
 
-**Change only the modulus to change the computation.** The input is a nonempty bit string. One set of signed eight-bit weights and one yes/no readout work for all five tasks. We choose the modulus before reading the first bit and keep it fixed until the end.
+Can three functions share three integer weights? Select one modulus for an entire binary string. Reset the cell to zero for each question.
 
-| Modulus | Question | Answer for `0110111` |
-|---|---|---|
-| 5 | Is the number of ones odd? | Yes |
-| 7 | Is the first bit one? | No |
-| 11 | Is the next-to-last bit one? | Yes |
-| 13 | Does `11` occur anywhere? | Yes |
-| 17 | Is the binary number divisible by three? | No |
+## Write and read
 
-## How it works
+For each bit, multiply the previous state by `w` and add the input weight for that bit. Take the nonnegative remainder under the selected modulus and keep its two low bits.
 
-1. Start with ten cells set to zero. Read the next bit.
-2. Each cell adds its input weight to a weighted sum of previous cell states. Take the remainder under the chosen modulus and save the lowest two bits. All cells update together.
-3. After the last bit, combine the cells with one fixed weighted sum. Answer yes if the score is zero or greater.
+```python
+h = ((w * h + E[bit]) % p) & 3
+```
 
-The successful network uses four cells. We supplied a flag in cell 0 that becomes one after the first bit. Cell 1 tracks parity. **Cell 2** remembers the first bit under 7 and detects `11` under 13. **Cell 3** tracks the two most recent bits under 11 and the running remainder under 17. The other six cells stay zero.
+After the final bit, states 2 and 3 mean yes. The weights use three signed bytes. The three fixed moduli use four bits each, bringing model storage to 36 bits. The two-bit state is separate.
 
-We supplied five tasks, a modulus per task and a restricted layout. The [solver](prime_neuron/mod_tasks_solve.py) found the integer coefficients and the assignment of tasks to cells from final answers on strings of lengths one through six. The dense ten-cell representation stores 136 scalars, including the five moduli. Direct joint training found no exact five-task solution in 30 runs. The structured solution passed a [check of all reachable states](prime_neuron/mod_tasks_audit.py).
+## What the search finds
 
-[Report and checkpoints](results/modulus-tasks-v1/README.md) · [Replay the network](prime_neuron/mod_tasks_trace.py) · [Earlier counting study](results/modulus-sharing-v1/README.md)
+We supply the update, the moduli, the initial state and the readout. The [enumerator](prime_neuron/mod_capacity.py) tries every legal weight tuple without training data. It groups models that agree on every nonempty input.
+
+One solution uses `w = -119` and `E = (-55, -43)`. For the input `110`, all three passes see the same bits.
+
+| Modulus | State after each bit | Question | Answer |
+|---|---|---|---|
+| 5 | 2 → 0 → 0 | Odd number of ones? | No |
+| 7 | 2 → 2 → 1 | Last bit one? | No |
+| 11 | 1 → 3 → 2 | Penultimate bit one? | Yes |
+
+[Experiment 1 results](results/01-one-cell-capacity/README.md) · [Model coefficients](results/01-one-cell-capacity/witnesses.csv) · [Bank comparison](prime_neuron/mod_capacity_banks.py)

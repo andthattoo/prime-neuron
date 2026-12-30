@@ -1,1 +1,1 @@
-"""Counting experiments with modular arithmetic and two-bit recurrent state."""
+"""Exact capacity of two-bit recurrent cells with three selectable modes."""

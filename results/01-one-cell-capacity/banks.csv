@@ -1,0 +1,77 @@
+arm,bank,period,union,distinct_triples,unshared_ceiling,tasks,named_triples,named_sets,assignments
+prime,2 3 5,30,80,0,0,2,0,0,
+prime,2 3 7,42,205,0,0,2,0,0,
+prime,2 3 11,66,542,0,0,3,0,0,
+prime,2 3 13,78,639,0,0,3,0,0,
+prime,2 5 7,70,249,0,0,2,0,0,
+prime,2 5 11,110,562,0,0,3,0,0,
+prime,2 5 13,130,639,0,0,3,0,0,
+prime,2 7 11,154,552,0,0,3,0,0,
+prime,2 7 13,182,681,0,0,3,0,0,
+prime,2 11 13,286,793,0,0,3,0,0,
+prime,3 5 7,105,249,244145,244145,2,0,0,
+prime,3 5 11,165,562,647800,647800,3,1,1,last parity penultimate
+prime,3 5 13,195,639,763763,763763,3,1,1,last parity penultimate
+prime,3 7 11,231,552,1872890,1872890,3,1,1,last parity penultimate
+prime,3 7 13,273,681,2005530,2209830,3,1,1,last parity penultimate
+prime,3 11 13,429,793,2494542,5861107,3,2,1,last parity penultimate | last penultimate parity
+prime,5 7 11,385,572,3322367,7849930,3,2,1,last parity penultimate | parity last penultimate
+prime,5 7 13,455,681,2540027,9257318,3,2,1,last parity penultimate | parity last penultimate
+prime,5 11 13,715,793,3717090,24491481,3,4,1,last parity penultimate | last penultimate parity | parity last penultimate | parity penultimate last
+prime,7 11 13,1001,797,5144955,70707113,3,4,1,last parity penultimate | last penultimate parity | parity last penultimate | parity penultimate last
+composite,4 6 8,24,94,0,93564,3,0,0,
+composite,4 6 9,36,376,15560,853682,3,1,1,penultimate last parity
+composite,4 6 10,60,269,28991,697671,3,1,1,penultimate last parity
+composite,4 6 12,12,94,0,93564,3,0,0,
+composite,4 6 14,84,439,48370,1141881,6,2,2,penultimate last contains11 | penultimate last parity
+composite,4 6 15,60,843,66455,2094493,3,2,1,last parity penultimate | penultimate last parity
+composite,4 8 9,72,330,0,434376,3,0,0,
+composite,4 8 10,40,269,0,355644,3,0,0,
+composite,4 8 12,24,37,0,46620,3,0,0,
+composite,4 8 14,56,439,0,582084,6,0,0,
+composite,4 8 15,120,803,0,1066932,3,0,0,
+composite,4 9 10,180,529,658069,3240587,3,5,1,last parity penultimate | last penultimate parity | parity penultimate last | penultimate last parity | penultimate parity last
+composite,4 9 12,36,330,0,434376,3,0,0,
+composite,4 9 14,252,681,1074199,5297091,6,13,8,last parity contains01 | last parity contains11 | last parity first | last parity penultimate | last penultimate contains01 | last penultimate contains11 | last penultimate first | last penultimate parity | parity penultimate last | penultimate last contains11 | penultimate last parity | penultimate parity contains11 | penultimate parity last
+composite,4 9 15,180,837,1298661,9694159,3,6,1,last parity penultimate | last penultimate parity | parity last penultimate | parity penultimate last | penultimate last parity | penultimate parity last
+composite,4 10 12,60,269,0,355644,3,0,0,
+composite,4 10 14,140,445,165112,4333514,6,10,6,last parity contains01 | last parity contains11 | last parity first | last parity penultimate | last penultimate contains11 | last penultimate parity | penultimate last contains11 | penultimate last parity | penultimate parity contains11 | penultimate parity last
+composite,4 10 15,60,986,76477,7949487,3,3,1,last parity penultimate | penultimate last parity | penultimate parity last
+composite,4 12 14,84,439,0,582084,6,0,0,
+composite,4 12 15,60,803,0,1066932,3,0,0,
+composite,4 14 15,420,1132,1415560,12993179,6,13,8,last contains01 parity | last contains01 penultimate | last contains11 parity | last contains11 penultimate | last first parity | last first penultimate | last parity penultimate | last penultimate parity | parity last penultimate | penultimate contains11 last | penultimate contains11 parity | penultimate last parity | penultimate parity last
+composite,6 8 9,72,376,15560,853682,3,1,1,last penultimate parity
+composite,6 8 10,120,269,28991,697671,3,1,1,last penultimate parity
+composite,6 8 12,24,94,0,93564,3,0,0,
+composite,6 8 14,168,439,48370,1141881,6,2,2,last penultimate contains11 | last penultimate parity
+composite,6 8 15,120,843,66455,2094493,3,2,1,last penultimate parity | parity last penultimate
+composite,6 9 10,90,529,109372,6229681,3,1,1,last parity penultimate
+composite,6 9 12,36,376,15560,853682,3,1,1,last parity penultimate
+composite,6 9 14,126,681,177998,10183113,6,3,3,last parity contains11 | last parity first | last parity penultimate
+composite,6 9 15,90,877,206469,18649197,3,2,1,last parity penultimate | parity last penultimate
+composite,6 10 12,60,269,28991,697671,3,1,1,last parity penultimate
+composite,6 10 14,210,445,357219,8315662,6,6,5,last parity contains01 | last parity contains11 | last parity first | last parity penultimate | last penultimate contains11 | last penultimate parity
+composite,6 10 15,30,986,10608,15265101,3,0,0,
+composite,6 12 14,84,439,48370,1141881,6,2,2,last penultimate contains11 | last penultimate parity
+composite,6 12 15,60,843,66455,2094493,3,2,1,last penultimate parity | parity last penultimate
+composite,6 14 15,210,1132,764652,24950337,6,7,5,last contains01 parity | last contains11 parity | last contains11 penultimate | last first parity | last parity penultimate | last penultimate parity | parity last penultimate
+composite,8 9 10,360,529,658069,3240587,3,5,1,last parity penultimate | last penultimate parity | parity penultimate last | penultimate last parity | penultimate parity last
+composite,8 9 12,72,330,0,434376,3,0,0,
+composite,8 9 14,504,681,1074199,5297091,6,13,8,last parity contains01 | last parity contains11 | last parity first | last parity penultimate | last penultimate contains01 | last penultimate contains11 | last penultimate first | last penultimate parity | parity penultimate last | penultimate last contains11 | penultimate last parity | penultimate parity contains11 | penultimate parity last
+composite,8 9 15,360,837,1298661,9694159,3,6,1,last parity penultimate | last penultimate parity | parity last penultimate | parity penultimate last | penultimate last parity | penultimate parity last
+composite,8 10 12,120,269,0,355644,3,0,0,
+composite,8 10 14,280,445,165112,4333514,6,10,6,last parity contains01 | last parity contains11 | last parity first | last parity penultimate | last penultimate contains11 | last penultimate parity | penultimate last contains11 | penultimate last parity | penultimate parity contains11 | penultimate parity last
+composite,8 10 15,120,986,76477,7949487,3,3,1,last parity penultimate | penultimate last parity | penultimate parity last
+composite,8 12 14,168,439,0,582084,6,0,0,
+composite,8 12 15,120,803,0,1066932,3,0,0,
+composite,8 14 15,840,1132,1415560,12993179,6,13,8,last contains01 parity | last contains01 penultimate | last contains11 parity | last contains11 penultimate | last first parity | last first penultimate | last parity penultimate | last penultimate parity | parity last penultimate | penultimate contains11 last | penultimate contains11 parity | penultimate last parity | penultimate parity last
+composite,9 10 12,180,529,658069,3240587,3,5,1,last parity penultimate | parity last penultimate | parity penultimate last | penultimate last parity | penultimate parity last
+composite,9 10 14,630,687,2786254,38594734,6,17,8,last parity contains01 | last parity contains11 | last parity first | last parity penultimate | last penultimate contains11 | last penultimate parity | parity last contains01 | parity last contains11 | parity last first | parity last penultimate | parity penultimate contains11 | parity penultimate last | penultimate last contains11 | penultimate last first | penultimate last parity | penultimate parity first | penultimate parity last
+composite,9 10 15,90,1020,246409,70688534,3,2,1,parity penultimate last | penultimate parity last
+composite,9 12 14,252,681,1074199,5297091,6,13,8,last penultimate contains11 | last penultimate parity | parity last contains01 | parity last contains11 | parity last first | parity last penultimate | parity penultimate contains11 | parity penultimate last | penultimate last contains01 | penultimate last contains11 | penultimate last first | penultimate last parity | penultimate parity last
+composite,9 12 15,180,837,1298661,9694159,3,6,1,last parity penultimate | last penultimate parity | parity last penultimate | parity penultimate last | penultimate last parity | penultimate parity last
+composite,9 14 15,630,1166,4128077,115391544,6,18,8,last contains01 parity | last contains11 parity | last contains11 penultimate | last first parity | last first penultimate | last parity penultimate | last penultimate parity | parity contains01 last | parity contains11 last | parity first last | parity first penultimate | parity last penultimate | parity penultimate last | penultimate contains01 parity | penultimate first last | penultimate first parity | penultimate last parity | penultimate parity last
+composite,10 12 14,420,445,165112,4333514,6,10,6,last penultimate contains11 | last penultimate parity | parity last contains01 | parity last contains11 | parity last first | parity last penultimate | parity penultimate contains11 | parity penultimate last | penultimate last contains11 | penultimate last parity
+composite,10 12 15,60,986,76477,7949487,3,3,1,last penultimate parity | parity last penultimate | parity penultimate last
+composite,10 14 15,210,1138,872767,94548712,6,11,5,last contains01 parity | last contains11 parity | last first parity | last penultimate parity | parity contains01 last | parity contains11 last | parity first last | parity last penultimate | parity penultimate last | penultimate contains11 last | penultimate parity last
+composite,12 14 15,420,1132,1415560,12993179,6,13,8,last contains01 parity | last contains01 penultimate | last contains11 parity | last contains11 penultimate | last first parity | last first penultimate | last parity penultimate | last penultimate parity | parity last penultimate | penultimate contains11 last | penultimate contains11 parity | penultimate last parity | penultimate parity last

@@ -1,9 +1,0 @@
-step,key,value0,value1,value2,writer,writer_state,event,selected_slot_written,payload,current_payload_state,saved_payload_state,decoded
-1,4,0,1,2,7,3,1,0,16,2,0,1
-2,10,0,0,1,7,0,1,0,16,2,0,1
-3,2,3,2,3,7,2,1,0,16,3,0,1
-4,11,0,0,2,7,3,1,0,16,2,0,1
-5,9,1,3,3,7,0,1,0,16,0,0,1
-6,0,2,1,2,7,1,1,1,16,1,1,2
-7,5,0,2,3,7,2,1,0,16,2,1,2
-8,1,3,1,3,7,2,1,0,16,3,1,2
