@@ -1,0 +1,5 @@
+arm,assignments_per_search,slot0,slot1,slot2,union,triples,named_triples,named_sets,tasks0,tasks1,tasks2,assignments
+independent,4096,1168,1168,1168,1168,1589323296,6,1,first last penultimate,first last penultimate,first last penultimate,first/last/penultimate first/penultimate/last last/first/penultimate last/penultimate/first penultimate/first/last penultimate/last/first
+binary,256,88,88,88,88,658416,0,0,penultimate,penultimate,penultimate,
+prime,16777216,253148,4285889,11987929,16124104,13242768,0,0,parity first last penultimate contains11 divisible3 ones_mod3,parity first last penultimate contains11 contains01 divisible3 ones_mod3 alternating,parity first last penultimate contains11 contains01 divisible3 ones_mod3 alternating,
+composite,16777216,474146,11760222,7535771,19610171,12885374,3,3,parity first last penultimate divisible3 ones_mod3,parity first last penultimate contains11 contains01 divisible3 ones_mod3,parity first last penultimate divisible3 ones_mod3 alternating,last/penultimate/parity last/divisible3/parity last/ones_mod3/parity

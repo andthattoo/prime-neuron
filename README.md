@@ -1,6 +1,16 @@
 # Prime Neuron
 
-[Latest design](LATEST_DESIGN.md) · [Experiment 1 report](results/01-one-cell-capacity/README.md) · [Protocol](results/01-one-cell-capacity/protocol.md)
+[Latest design](LATEST_DESIGN.md) · [Selectable moduli](results/02-selectable-moduli/README.md) · [Fixed moduli](results/02-two-cell-capacity/README.md) · [Experiment 1 report](results/01-one-cell-capacity/README.md)
+
+## Experiment 2 follow-up — Search the moduli too
+
+Giving each task a four-bit code for a modulus in 2–17 lets all 36 model bits vary. The two shared cells then represent **12,562,643,736 distinct ordered triples**, 7.90× as many as three independent clipped networks. They cover 15 sets of three named tasks versus one. Just 449 shared weight assignments out of 16,777,216 support any such set. [Exact counts and alternative encodings](results/02-selectable-moduli/README.md)
+
+## Experiment 2 — Two cells with fixed moduli, 36 bits
+
+**The capacity advantage reversed with fixed moduli.** At the same storage budget, three independent clipped two-cell networks represent 1,589,323,296 distinct ordered triples. The shared prime bank represents 13,242,768. Each named task is individually possible with the prime bank, yet no three different named tasks share one weight assignment.
+
+The independent control covers one set of three named tasks in all six orders. The composite bank covers three different sets. [Results, examples and reproduction](results/02-two-cell-capacity/README.md) · [Storage and scoring rules](results/02-two-cell-capacity/protocol.md)
 
 ## Experiment 1 — One cell, three functions, 36 bits
 
