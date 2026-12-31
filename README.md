@@ -1,6 +1,10 @@
 # Prime Neuron
 
-[Latest design](LATEST_DESIGN.md) · [Experiment 4](results/04-sparse/README.md) · [Experiment 3](results/03-example-fit/README.md) · [Selectable moduli](results/02-selectable-moduli/README.md) · [Fixed moduli](results/02-two-cell-capacity/README.md) · [Experiment 1 report](results/01-one-cell-capacity/README.md)
+[Latest design](LATEST_DESIGN.md) · [Experiment 5](results/05-matched-controls/README.md) · [Experiment 4](results/04-sparse/README.md) · [Experiment 3](results/03-example-fit/README.md) · [Selectable moduli](results/02-selectable-moduli/README.md) · [Fixed moduli](results/02-two-cell-capacity/README.md) · [Experiment 1 report](results/01-one-cell-capacity/README.md)
+
+## Experiment 5 — Matched controls, four-task ceiling and runtime cost
+
+Against ten matched ≤36-bit two-cell baselines—shared `clamp` or division-free `mod 4` (`& 3`) trunks with per-task biases, per-task input embeddings or four-bit readout heads, plus independent `& 3` networks—selectable moduli remained the **only family to cover more than one named three-task set** (`15/84` vs `0` or `1`). Eliminating redundant codes (`dense_mod`) raised raw triples by **52.35%** to **19,139,455,800** (`12.04×` independent clip) with the same 15 named sets. However, **zero of the 16,777,216 shared weight matrices support four named tasks simultaneously**, and runtime division (`z % p`) took **5.70 ns/bit** (`1.57×` independent clip, `2.23×` `& 3` bias, `1.17×` with 16-way `switch` specialization). [Results and limits](results/05-matched-controls/README.md) · [Protocol](results/05-matched-controls/protocol.md)
 
 ## Experiment 4 — How few examples suffice?
 
