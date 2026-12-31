@@ -1,6 +1,10 @@
 # Prime Neuron
 
-[Latest design](LATEST_DESIGN.md) · [Selectable moduli](results/02-selectable-moduli/README.md) · [Fixed moduli](results/02-two-cell-capacity/README.md) · [Experiment 1 report](results/01-one-cell-capacity/README.md)
+[Latest design](LATEST_DESIGN.md) · [Experiment 3](results/03-example-fit/README.md) · [Selectable moduli](results/02-selectable-moduli/README.md) · [Fixed moduli](results/02-two-cell-capacity/README.md) · [Experiment 1 report](results/01-one-cell-capacity/README.md)
+
+## Experiment 3 — Fit both weights and moduli from examples
+
+A bounded constraint search recovered **all 15 known-feasible task sets on every one of five seeds**. It fit a separate 36-bit model for each set from three anonymous columns of short-word labels. Every fit was verified on all nonempty binary words. Random weights with the same local selector search recovered 6 of 75 runs. [Results and limits](results/03-example-fit/README.md) · [Protocol](results/03-example-fit/protocol.md)
 
 ## Experiment 2 follow-up — Search the moduli too
 

@@ -1,0 +1,151 @@
+seed,set,slots,rng,method,fit,partial_rows,trials,updates,ms,model
+0,1,first last parity,1112038970,constraint,1,87,389,234663,0.958875,-2 -2 1 -2 -1 -3 -3 -4 15 2 3
+0,1,first last parity,1112038970,random,0,0,131072,14349539,49.2232,
+0,2,penultimate first parity,3943786419,constraint,1,1006,6115,2404938,8.56754,-4 -3 1 -3 0 0 -4 2 6 12 8
+0,2,penultimate first parity,3943786419,random,0,0,131072,13397005,42.0291,
+0,3,first divisible3 parity,2505606783,constraint,1,785,580,1113983,4.86454,-1 -1 -1 3 0 0 -2 -2 7 1 12
+0,3,first divisible3 parity,2505606783,random,0,0,131072,13526919,46.5039,
+0,4,parity penultimate last,600203567,constraint,1,2,71,33282,0.154334,1 -3 0 -4 -1 3 0 -2 4 2 5
+0,4,parity penultimate last,600203567,random,1,0,3877,532977,1.61179,1 -4 0 3 -2 2 0 -2 4 1 15
+0,5,parity last divisible3,1332073689,constraint,1,17,4664,1504384,3.21529,-4 2 -3 -1 0 -1 0 -3 10 13 15
+0,5,parity last divisible3,1332073689,random,1,0,17185,2434195,7.48021,-4 -4 -1 -3 0 -3 -2 1 12 15 1
+0,6,parity ones_mod3 last,2027837527,constraint,1,198,2712,825314,2.26396,0 -2 -4 -2 0 1 0 -1 14 1 7
+0,6,parity ones_mod3 last,2027837527,random,0,0,121030,16777216,49.2661,
+0,7,divisible3 parity penultimate,1864753826,constraint,1,600,1884,1110010,5.92929,0 1 -4 -3 0 -4 0 2 1 3 10
+0,7,divisible3 parity penultimate,1864753826,random,0,0,128024,16777216,58.9301,
+0,8,penultimate parity ones_mod3,1901353491,constraint,1,49,638,280099,0.7515,0 -2 -4 -3 0 -2 0 1 6 15 1
+0,8,penultimate parity ones_mod3,1901353491,random,0,0,128901,16777216,57.5003,
+0,9,ones_mod3 divisible3 parity,3457568186,constraint,1,42,3032,945921,2.04513,-2 -1 -4 -2 2 1 -1 -3 4 1 10
+0,9,ones_mod3 divisible3 parity,3457568186,random,0,0,131072,13218137,45.3034,
+0,10,penultimate first last,3091108076,constraint,1,404,1748,1159107,3.43421,-4 -1 1 -3 0 0 -4 2 2 8 3
+0,10,penultimate first last,3091108076,random,0,0,131072,15930404,46.9516,
+0,11,penultimate last contains11,3556504698,constraint,1,70,396,265153,0.701417,-3 -3 0 -1 1 -3 0 -2 4 1 11
+0,11,penultimate last contains11,3556504698,random,0,0,131072,16426469,48.4423,
+0,12,penultimate last contains01,3022121707,constraint,1,381,1627,1170705,3.60067,-2 -2 0 -3 2 2 -2 0 14 4 5
+0,12,penultimate last contains01,3022121707,random,0,0,131072,15853502,46.5565,
+0,13,last divisible3 penultimate,1024847607,constraint,1,583,1415,1184089,3.67842,0 -2 -4 -3 0 -4 0 -1 3 1 2
+0,13,last divisible3 penultimate,1024847607,random,0,0,110915,16777216,51.9388,
+0,14,last penultimate ones_mod3,345512145,constraint,1,326,1915,999389,2.73421,0 -2 -1 -2 0 -2 0 -1 11 12 1
+0,14,last penultimate ones_mod3,345512145,random,0,0,112751,16777216,53.6222,
+0,15,divisible3 ones_mod3 last,1294704107,constraint,1,817,13006,5025876,11.9416,-2 -1 -4 -2 2 1 -1 3 1 4 2
+0,15,divisible3 ones_mod3 last,1294704107,random,0,0,131072,15516409,47.5742,
+1,1,parity last first,506456969,constraint,1,2,154,49896,0.177042,-3 3 -2 3 -3 3 -4 1 5 4 8
+1,1,parity last first,506456969,random,0,0,131072,14430891,40.9672,
+1,2,first penultimate parity,2798570523,constraint,1,1690,9364,4039732,13.4626,-4 -3 1 -3 0 0 -4 2 12 2 8
+1,2,first penultimate parity,2798570523,random,0,0,131072,13450206,41.1207,
+1,3,first parity divisible3,2095328386,constraint,1,285,724,479685,1.95112,-1 2 -1 3 0 -3 -2 -2 7 4 1
+1,3,first parity divisible3,2095328386,random,0,0,131072,13506019,45.2553,
+1,4,parity last penultimate,2608926326,constraint,1,1,191,125995,0.29475,3 3 0 -4 -3 -3 -2 -4 8 1 7
+1,4,parity last penultimate,2608926326,random,1,0,57377,7948410,22.3159,-4 -2 -2 -3 0 0 0 1 4 12 13
+1,5,parity last divisible3,3098990846,constraint,1,116,12990,4681597,9.21721,-4 2 -3 -1 0 -1 0 -3 2 13 15
+1,5,parity last divisible3,3098990846,random,0,0,120069,16777216,50.3237,
+1,6,parity ones_mod3 last,131383004,constraint,1,5,1105,412265,0.830375,-4 -1 -2 -4 0 0 -2 -2 4 3 12
+1,6,parity ones_mod3 last,131383004,random,0,0,120877,16777216,51.2911,
+1,7,parity divisible3 penultimate,4033614922,constraint,1,169,1198,511412,1.52121,0 1 -4 -3 0 -4 0 2 3 1 14
+1,7,parity divisible3 penultimate,4033614922,random,0,0,127662,16777216,51.8809,
+1,8,penultimate parity ones_mod3,3117513184,constraint,1,98,863,338534,1.04212,0 -2 -4 -3 0 -2 0 1 10 11 1
+1,8,penultimate parity ones_mod3,3117513184,random,0,0,128706,16777216,53.9582,
+1,9,parity ones_mod3 divisible3,4033691631,constraint,1,746,8552,2826964,8.303,-2 -1 -4 -2 2 1 -1 -3 2 4 1
+1,9,parity ones_mod3 divisible3,4033691631,random,0,0,131072,13222522,45.1608,
+1,10,last first penultimate,991564255,constraint,1,679,4096,1901802,5.78437,-4 -1 1 -3 0 0 -4 2 3 8 2
+1,10,last first penultimate,991564255,random,0,0,131072,16036293,48.326,
+1,11,contains11 last penultimate,4089858807,constraint,1,1367,3150,2645767,8.47342,-1 -3 0 -3 1 3 0 3 5 4 2
+1,11,contains11 last penultimate,4089858807,random,0,0,131072,16293526,47.4597,
+1,12,penultimate last contains01,3597370014,constraint,1,2023,4663,4084492,12.4437,-2 -2 0 -3 2 2 -2 0 2 4 5
+1,12,penultimate last contains01,3597370014,random,0,0,131072,15833742,47.5385,
+1,13,divisible3 last penultimate,2703050138,constraint,1,139,1354,639034,1.65771,2 -4 -4 -3 0 0 -2 1 1 3 2
+1,13,divisible3 last penultimate,2703050138,random,0,0,111550,16777216,48.6504,
+1,14,ones_mod3 penultimate last,3191790602,constraint,1,653,2012,1476763,4.62404,-4 -2 -1 -2 -2 2 2 3 1 12 7
+1,14,ones_mod3 penultimate last,3191790602,random,0,0,112589,16777216,49.1921,
+1,15,divisible3 ones_mod3 last,1302957853,constraint,1,215,3894,1362094,3.31842,-2 -1 -4 -2 2 1 -1 3 1 4 10
+1,15,divisible3 ones_mod3 last,1302957853,random,0,0,131072,15497933,47.609,
+2,1,parity last first,1550730039,constraint,1,87,1046,533775,1.27333,3 -3 0 -4 -4 0 -4 -1 4 1 5
+2,1,parity last first,1550730039,random,0,0,131072,14443422,40.4641,
+2,2,parity first penultimate,2602510382,constraint,1,1727,9581,4149862,13.9243,-4 -3 1 -3 0 0 -4 2 8 12 2
+2,2,parity first penultimate,2602510382,random,0,0,131072,13392026,43.9999,
+2,3,parity divisible3 first,4293759541,constraint,1,115,421,205199,0.8415,-1 -4 -1 3 0 -3 -2 -2 4 1 7
+2,3,parity divisible3 first,4293759541,random,0,0,131072,13507355,44.7333,
+2,4,last penultimate parity,2337222593,constraint,1,208,2507,1028097,2.58892,-3 3 1 -4 3 -3 1 -2 1 14 5
+2,4,last penultimate parity,2337222593,random,1,0,625,82868,0.333458,-4 -2 0 -3 0 -2 0 3 4 14 8
+2,5,last divisible3 parity,3741058122,constraint,1,80,5512,1895825,3.84608,-4 1 -3 -1 2 1 0 2 1 4 9
+2,5,last divisible3 parity,3741058122,random,0,0,119703,16777216,48.9561,
+2,6,parity last ones_mod3,4002250473,constraint,1,16,31,32135,0.188166,0 -4 -4 -3 0 1 0 2 3 11 1
+2,6,parity last ones_mod3,4002250473,random,0,0,121193,16777216,49.3767,
+2,7,penultimate divisible3 parity,3830206549,constraint,1,790,4069,1864180,6.13583,0 1 -4 -3 0 -4 0 2 10 1 3
+2,7,penultimate divisible3 parity,3830206549,random,0,0,128047,16777216,58.778,
+2,8,ones_mod3 parity penultimate,1014142328,constraint,1,474,2099,949410,3.10992,0 -2 -4 -3 0 -2 0 1 1 15 2
+2,8,ones_mod3 parity penultimate,1014142328,random,0,0,128903,16777216,56.548,
+2,9,parity ones_mod3 divisible3,1396478261,constraint,1,140,5602,1328996,3.49429,-2 -1 -4 -2 2 1 -1 -3 2 4 1
+2,9,parity ones_mod3 divisible3,1396478261,random,0,0,131072,13107541,44.4774,
+2,10,first penultimate last,4289313265,constraint,1,1682,7289,4555654,13.8214,3 -3 0 -4 3 -3 1 -2 5 6 1
+2,10,first penultimate last,4289313265,random,0,0,131072,16007857,46.7996,
+2,11,contains11 last penultimate,3422057796,constraint,1,193,238,218613,0.824542,-1 -3 0 -3 1 3 0 3 5 4 10
+2,11,contains11 last penultimate,3422057796,random,0,0,131072,16265001,48.3026,
+2,12,penultimate contains01 last,1554290170,constraint,1,90,94,149833,0.605292,-2 -2 0 -3 2 2 -2 0 2 5 4
+2,12,penultimate contains01 last,1554290170,random,0,0,131072,15913294,47.7304,
+2,13,penultimate last divisible3,3071549708,constraint,1,706,2926,1880936,5.51542,-4 -2 -4 -3 0 0 2 -1 2 15 1
+2,13,penultimate last divisible3,3071549708,random,0,0,111043,16777216,53.7705,
+2,14,ones_mod3 penultimate last,2104593779,constraint,1,591,2838,1683680,4.74479,-4 -2 -1 -2 -2 2 2 3 1 12 7
+2,14,ones_mod3 penultimate last,2104593779,random,0,0,113196,16777216,55.4115,
+2,15,divisible3 ones_mod3 last,2841917993,constraint,1,802,11166,4332990,10.8012,-2 -1 -4 -2 2 1 -1 3 1 4 10
+2,15,divisible3 ones_mod3 last,2841917993,random,0,0,131072,15647021,49.0001,
+3,1,parity last first,3933953013,constraint,1,302,1699,754256,2.17017,-2 -2 1 -2 -1 -3 -3 -4 3 6 15
+3,1,parity last first,3933953013,random,0,0,131072,14363186,40.6754,
+3,2,penultimate first parity,2601030205,constraint,1,1040,6783,2941677,9.43908,-4 -3 1 -3 0 0 -4 2 2 12 8
+3,2,penultimate first parity,2601030205,random,0,0,131072,13442513,43.8715,
+3,3,parity first divisible3,2365602028,constraint,1,771,596,1098212,4.56196,-1 2 -1 3 0 -3 -2 -2 8 7 1
+3,3,parity first divisible3,2365602028,random,0,0,131072,13505996,47.0298,
+3,4,parity penultimate last,2323465141,constraint,1,269,482,595393,2.04979,-4 -2 -2 -3 0 0 0 1 4 13 12
+3,4,parity penultimate last,2323465141,random,1,0,12781,1774516,5.11779,-1 -4 -3 3 1 1 0 1 2 1 5
+3,5,divisible3 last parity,2744776746,constraint,1,41,8165,2605734,5.25887,-4 1 -3 -1 -4 1 0 2 4 1 6
+3,5,divisible3 last parity,2744776746,random,0,0,121198,16777216,50.6985,
+3,6,parity ones_mod3 last,3728226180,constraint,1,393,4364,1453641,3.92325,3 1 -1 -3 3 1 0 -2 3 1 7
+3,6,parity ones_mod3 last,3728226180,random,1,0,85020,11762363,33.762,2 -2 -4 3 1 -1 -4 -2 6 1 7
+3,7,divisible3 penultimate parity,2883690328,constraint,1,998,4953,2332275,7.43438,0 1 -4 -3 0 -4 0 2 1 2 3
+3,7,divisible3 penultimate parity,2883690328,random,0,0,127775,16777216,57.748,
+3,8,parity ones_mod3 penultimate,1293934751,constraint,1,784,2409,1425034,4.74408,0 -2 -4 -3 0 -2 0 1 11 1 14
+3,8,parity ones_mod3 penultimate,1293934751,random,0,0,129043,16777216,55.0694,
+3,9,parity divisible3 ones_mod3,2554429719,constraint,1,110,3188,1240207,2.71408,-2 -1 -4 -2 2 1 -1 -3 14 1 4
+3,9,parity divisible3 ones_mod3,2554429719,random,0,0,131072,13177843,44.2925,
+3,10,penultimate last first,1696354899,constraint,1,1062,6585,3777947,10.0776,-3 -3 0 -4 -1 -1 -1 -1 3 1 9
+3,10,penultimate last first,1696354899,random,0,0,131072,15940462,46.8887,
+3,11,contains11 penultimate last,3774703581,constraint,1,1206,7649,4361004,11.249,-3 -3 0 -1 1 -3 0 -2 11 4 1
+3,11,contains11 penultimate last,3774703581,random,0,0,131072,16464362,50.3067,
+3,12,penultimate last contains01,583981819,constraint,1,2152,4724,4409717,13.687,-2 -2 0 -3 2 2 -2 0 2 4 5
+3,12,penultimate last contains01,583981819,random,0,0,131072,15850754,45.638,
+3,13,penultimate last divisible3,4146705608,constraint,1,409,945,901359,3.01271,2 -2 -4 -3 0 0 -4 2 2 15 1
+3,13,penultimate last divisible3,4146705608,random,0,0,112097,16777216,52.321,
+3,14,ones_mod3 penultimate last,1808819083,constraint,1,66,216,132343,0.492125,0 -2 -1 -2 0 -2 0 -1 1 8 15
+3,14,ones_mod3 penultimate last,1808819083,random,0,0,112230,16777216,53.7105,
+3,15,ones_mod3 divisible3 last,2293955289,constraint,1,179,4895,1747394,3.94646,-2 -1 -4 -2 2 1 -1 3 4 1 14
+3,15,ones_mod3 divisible3 last,2293955289,random,0,0,131072,15495178,48.2883,
+4,1,parity first last,3097603021,constraint,1,136,1002,316116,1.38708,-4 -4 -1 2 0 0 -4 3 4 12 3
+4,1,parity first last,3097603021,random,0,0,131072,14524564,43.4659,
+4,2,first penultimate parity,386977619,constraint,1,1372,8162,3252993,11.2043,-4 -3 1 -3 0 0 -4 2 12 14 8
+4,2,first penultimate parity,386977619,random,0,0,131072,13411667,45.2262,
+4,3,parity divisible3 first,2359662950,constraint,1,264,412,323529,1.27992,-1 -1 -1 3 0 -3 -2 -2 12 1 7
+4,3,parity divisible3 first,2359662950,random,0,0,131072,13488000,45.5457,
+4,4,last parity penultimate,2234840151,constraint,1,280,1062,834414,2.91896,0 -4 1 -2 0 3 0 2 6 7 1
+4,4,last parity penultimate,2234840151,random,0,0,120685,16777216,46.815,
+4,5,divisible3 last parity,3348981651,constraint,1,60,14677,5329375,10.2025,-4 1 -3 -1 2 1 0 2 4 1 9
+4,5,divisible3 last parity,3348981651,random,0,0,120084,16777216,48.7569,
+4,6,parity ones_mod3 last,920842827,constraint,1,204,1832,756867,1.98742,-4 -4 -2 -4 0 0 2 2 12 3 13
+4,6,parity ones_mod3 last,920842827,random,0,0,120978,16777216,50.3056,
+4,7,parity penultimate divisible3,830799655,constraint,1,426,2007,1028724,3.12454,0 1 -4 -3 0 -4 0 2 3 6 1
+4,7,parity penultimate divisible3,830799655,random,0,0,127490,16777216,58.1857,
+4,8,parity penultimate ones_mod3,2692839696,constraint,1,391,1472,760352,2.82646,0 -2 -4 -3 0 -2 0 1 15 10 1
+4,8,parity penultimate ones_mod3,2692839696,random,0,0,128783,16777216,61.9495,
+4,9,ones_mod3 divisible3 parity,3628342102,constraint,1,285,2804,1006241,3.2745,-2 -1 -4 -2 2 1 -1 -3 4 1 6
+4,9,ones_mod3 divisible3 parity,3628342102,random,0,0,131072,13281613,90.3482,
+4,10,penultimate last first,2173054921,constraint,1,605,2192,1492760,4.55442,-4 -1 1 -3 0 0 -4 2 10 3 8
+4,10,penultimate last first,2173054921,random,0,0,131072,16008079,53.7666,
+4,11,last contains11 penultimate,2034044485,constraint,1,800,4877,2830230,7.39329,-1 -3 0 -3 1 3 0 3 4 5 6
+4,11,last contains11 penultimate,2034044485,random,0,0,131072,16339870,48.6527,
+4,12,penultimate last contains01,30972418,constraint,1,1580,4893,3797868,11.4095,-2 -2 0 -3 2 2 -2 0 2 4 5
+4,12,penultimate last contains01,30972418,random,0,0,131072,15696265,47.1861,
+4,13,penultimate divisible3 last,1777884721,constraint,1,392,1419,994915,3.08533,-4 -2 -4 -3 0 0 2 -1 10 1 11
+4,13,penultimate divisible3 last,1777884721,random,0,0,111665,16777216,51.9021,
+4,14,penultimate ones_mod3 last,1938629690,constraint,1,330,1155,777736,2.36696,-2 2 -4 -3 0 0 -4 2 2 1 3
+4,14,penultimate ones_mod3 last,1938629690,random,0,0,113338,16777216,48.8344,
+4,15,last ones_mod3 divisible3,1115210337,constraint,1,664,5021,2233018,6.20379,-2 -1 -4 -2 2 1 -1 3 6 4 1
+4,15,last ones_mod3 divisible3,1115210337,random,0,0,131072,15693565,50.1084,

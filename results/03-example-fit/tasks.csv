@@ -1,0 +1,15 @@
+parity,first,last
+parity,first,penultimate
+parity,first,divisible3
+parity,last,penultimate
+parity,last,divisible3
+parity,last,ones_mod3
+parity,penultimate,divisible3
+parity,penultimate,ones_mod3
+parity,divisible3,ones_mod3
+first,last,penultimate
+last,penultimate,contains11
+last,penultimate,contains01
+last,penultimate,divisible3
+last,penultimate,ones_mod3
+last,divisible3,ones_mod3

@@ -1,28 +1,32 @@
-# Two cells with selectable moduli
+# Two cells fitted from examples
 
-Store eight shared three-bit weights and three four-bit codes, **36 bits total**. The caller chooses a task slot. Decode its code to a modulus p and use it for the whole word. Each neuron reads the previous two states and the next bit. Both write simultaneously. The first neuron's high bit gives the final answer.
+Each model stores eight signed three-bit weights and three four-bit codes. The caller chooses a task slot for the whole word. The code selects p = 2 + code. Both cells read the previous two states and write simultaneously. The first cell's high bit gives the final answer. Total model storage is **36 bits**, with four more bits of active state.
 
-The [search](tools/selectable_moduli.cpp) chooses the weights and the codes together. The architecture supplies the zero reset, update rule, decoder and output threshold. We use exhaustive search without training data. Here is one network using the offset decoder.
+The [fitter](tools/fit_examples.cpp) receives three anonymous labels for each word of lengths 1–7. It chooses the eight weights and three codes. The architecture supplies the update, decoder, zero reset and readout. Short labels constrain the first cell. If even freely chosen hidden states cannot explain the remaining labels, the fitter discards that branch before trying complete weights.
+
+## A learned model
+
+The [first fit](results/03-example-fit/frozen.csv) took 389 complete weight proposals. Its three slots use the same weights.
 
 ```python
 def predict(bits, slot):
-    p = 2 + (2, 1, 4)[slot]
+    p = 2 + (15, 2, 3)[slot]
     a = b = 0
     for x in map(int, bits):
-        za = -2 * a - b + (-4, -2)[x]
-        zb = 2 * a + b + (-1, -3)[x]
+        za = -2 * a - 2 * b + (1, -2)[x]
+        zb = -a - 3 * b + (-3, -4)[x]
         a, b = (za % p) & 3, (zb % p) & 3
     return int(a >= 2)
 ```
 
-The three slots read the same input `110`, binary six.
+For input `110` the model gives these answers.
 
-| Slot | Modulus | State after each bit | Question | Answer |
+| Slot | p | State after each bit | Rule | Answer |
 |---|---|---|---|---|
-| 0 | 4 | (2,1) → (1,2) → (0,3) | Odd number of ones? | No |
-| 1 | 3 | (1,0) → (2,2) → (2,2) | Binary value divisible by three? | Yes |
-| 2 | 6 | (0,3) → (1,0) → (0,1) | Ones count divisible by three? | No |
+| 0 | 17 | (3,1) → (3,3) → (2,2) | First bit one? | Yes |
+| 1 | 4 | (2,0) → (2,2) → (1,1) | Last bit one? | No |
+| 2 | 5 | (3,1) → (0,0) → (1,2) | Odd number of ones? | No |
 
-Moduli 2–17 provide 7.90× the ordered triples of the independent clipped baseline and cover 15 named task sets. Only 449 of 16,777,216 weight assignments can realize three distinct named tasks for some codes. Learning remains open.
+All 15 feasible task sets were recovered separately on each of five seeds. Exact verification covered all nonempty binary words. The search uses complete, noiseless short-word labels and a four-state hidden cell. Performance with missing labels or larger networks remains open.
 
-[Selectable moduli](results/02-selectable-moduli/README.md) · [Fixed moduli](results/02-two-cell-capacity/README.md) · [One cell](results/01-one-cell-capacity/README.md)
+[Experiment 3 results](results/03-example-fit/README.md) · [How capacity was established](results/02-selectable-moduli/README.md)
