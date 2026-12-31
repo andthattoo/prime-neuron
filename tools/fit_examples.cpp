@@ -1,4 +1,4 @@
-// A single fit. Input consists only of three strings of 254 binary labels.
+// Each fit gets three 254-character columns. A ? marks a missing label.
 // Node 1 is the empty word. Its children 2i and 2i+1 append 0 and 1.
 #include <algorithm>
 #include <array>
@@ -31,18 +31,30 @@ struct Node {
 struct Examples {
     Slots labels[256][2]{};
     int roots[3][2]{};
+    bool active[256]{}, parent[256]{};
+    std::vector<int> prefixes;
     std::vector<Node> nodes;
     Examples() {
         std::map<std::array<int, 3>, int> seen;
         for (int t = 0; t < 3; ++t) {
             std::string s;
-            if (!(std::cin >> s) || s.size() != 254 || s.find_first_not_of("01") != s.npos)
-                throw std::invalid_argument("Expected 254 binary labels per slot");
+            if (!(std::cin >> s) || s.size() != 254 || s.find_first_not_of("01?") != s.npos ||
+                s.find_first_of("01") == s.npos)
+                throw std::invalid_argument("Expected 254 labels (0, 1, ?) with at least one observation per slot");
             int id[256];
             for (int i = 255; i >= 2; --i) {
-                int y = s[i-2] - '0';
-                labels[i][y] |= 1u << t;
+                int y = s[i-2] == '?' ? -1 : s[i-2] - '0';
+                // An unknown answer permits either output. A whole subtree
+                // with no answers places no constraint on the state.
+                for (int bit : {0,1})
+                    if (y < 0 || bit == y) labels[i][bit] |= 1u << t;
                 int a = i < 128 ? id[2*i] : -1, b = i < 128 ? id[2*i+1] : -1;
+                if (y < 0 && a < 0 && b < 0) {
+                    id[i] = -1;
+                    continue;
+                }
+                active[i] = true;
+                parent[i/2] = true;
                 auto [it, fresh] = seen.emplace(std::array<int, 3>{y,a,b}, nodes.size());
                 if (fresh) nodes.push_back({y,a,b});
                 id[i] = it->second;
@@ -50,6 +62,8 @@ struct Examples {
             roots[t][0] = id[2];
             roots[t][1] = id[3];
         }
+        for (int i = 2; i < 256; ++i)
+            if (active[i]) prefixes.push_back(i);
     }
 };
 
@@ -93,12 +107,12 @@ struct Fit {
         for (int code : order) {
             Slots alive = pending & allowed[code];
             if (!alive) continue;
-            for (int i = 2; i < 256; ++i) {
+            for (int i : data.prefixes) {
                 int j = i / 2;
                 u[i] = step(a, u[j], v[j], i%2, code+2);
                 alive &= data.labels[i][u[i] >= 2];
                 if (!alive) break;
-                if (i < 128) v[i] = step(b, u[j], v[j], i%2, code+2);
+                if (data.parent[i]) v[i] = step(b, u[j], v[j], i%2, code+2);
             }
             for (int t = 0; t < 3; ++t)
                 if (alive & (1u << t)) codes[t] = code;
@@ -126,15 +140,16 @@ struct Fit {
     // could match the labeled subtree if later hidden writes were arbitrary?
     // A real model's v is always among them, by induction from the leaves.
     int viable(int node, int u, int p) {
+        if (node < 0) return 15;
         auto [y, left, right] = data.nodes[node];
-        if ((u >= 2) != y) return 0;
-        if (left < 0) return 15;
+        if (y >= 0 && (u >= 2) != y) return 0;
+        if (left < 0 && right < 0) return 15;
         auto& mask = cache[node][u];
         if (mask >= 0) return mask;
         mask = 0;
         for (int v = 0; v < 4; ++v) {
-            if (viable(left, step(a, u, v, 0, p), p) &&
-                viable(right, step(a, u, v, 1, p), p))
+            if ((left < 0 || viable(left, step(a, u, v, 0, p), p)) &&
+                (right < 0 || viable(right, step(a, u, v, 1, p), p)))
                 mask |= 1 << v;
         }
         return mask;
@@ -215,17 +230,14 @@ struct Fit {
         return false;
     }
 };
-}  // namespace
 
-int main(int argc, char** argv) {
-    if (argc != 3 || (std::string(argv[1]) != "constraint" && std::string(argv[1]) != "random"))
-        return 1;
+void fit_one(bool constrained, unsigned seed) {
     auto start = std::chrono::steady_clock::now();
     Examples data;
-    Fit f(data, std::stoul(argv[2]));
+    Fit f(data, seed);
     bool found = false;
     try {
-        found = std::string(argv[1]) == "constraint" ? f.constrained() : f.random_weights();
+        found = constrained ? f.constrained() : f.random_weights();
     } catch (const Stop&) {}
     double ms = std::chrono::duration<double, std::milli>(
         std::chrono::steady_clock::now() - start).count();
@@ -235,4 +247,16 @@ int main(int argc, char** argv) {
         std::cout << f.codes[0] << ' ' << f.codes[1] << ' ' << f.codes[2];
     }
     std::cout << '\n';
+}
+}  // namespace
+
+int main(int argc, char** argv) {
+    if (argc == 2 && std::string(argv[1]) == "batch") {
+        unsigned seed;
+        while (std::cin >> seed) fit_one(true, seed);
+        return std::cin.eof() ? 0 : 1;
+    }
+    if (argc != 3 || (std::string(argv[1]) != "constraint" && std::string(argv[1]) != "random"))
+        return 1;
+    fit_one(std::string(argv[1]) == "constraint", std::stoul(argv[2]));
 }

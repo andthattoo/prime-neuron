@@ -1,6 +1,10 @@
 # Prime Neuron
 
-[Latest design](LATEST_DESIGN.md) · [Experiment 3](results/03-example-fit/README.md) · [Selectable moduli](results/02-selectable-moduli/README.md) · [Fixed moduli](results/02-two-cell-capacity/README.md) · [Experiment 1 report](results/01-one-cell-capacity/README.md)
+[Latest design](LATEST_DESIGN.md) · [Experiment 4](results/04-sparse/README.md) · [Experiment 3](results/03-example-fit/README.md) · [Selectable moduli](results/02-selectable-moduli/README.md) · [Fixed moduli](results/02-two-cell-capacity/README.md) · [Experiment 1 report](results/01-one-cell-capacity/README.md)
+
+## Experiment 4 — How few examples suffice?
+
+The smallest confirmed sample on our grid used **68 words per task**. Label every word of lengths 1–4, then draw 38 more uniformly from lengths 5–7. This recovered all 15 sets in 490/500 fresh trials. For uniform draws from all 254 strings, 250 was the smallest confirmed sample. [Results and limits](results/04-sparse/README.md) · [Sampling and test protocol](results/04-sparse/protocol.md)
 
 ## Experiment 3 — Fit both weights and moduli from examples
 
