@@ -1,6 +1,10 @@
 # Prime Neuron
 
-[Latest design](LATEST_DESIGN.md) · [Experiment 5](results/05-matched-controls/README.md) · [Experiment 4](results/04-sparse/README.md) · [Experiment 3](results/03-example-fit/README.md) · [Selectable moduli](results/02-selectable-moduli/README.md) · [Fixed moduli](results/02-two-cell-capacity/README.md) · [Experiment 1 report](results/01-one-cell-capacity/README.md)
+[Latest design](LATEST_DESIGN.md) · [Experiment 6](results/06-trainability-cliff/README.md) · [Experiment 5](results/05-matched-controls/README.md) · [Experiment 4](results/04-sparse/README.md) · [Experiment 3](results/03-example-fit/README.md) · [Selectable moduli](results/02-selectable-moduli/README.md) · [Fixed moduli](results/02-two-cell-capacity/README.md) · [Experiment 1 report](results/01-one-cell-capacity/README.md)
+
+## Experiment 6 — The trainability cliff beyond two cells
+
+Scaling to four coupled cells (**88 stored bits**) breaks Experiment 5's four-task representational ceiling: constructive block-coupled witnesses prove exact four-task solutions exist in `dense_mod_4c`. Yet once two-cell backward pruning is removed, general optimizers—random search, simulated annealing and BPTT with straight-through Fourier derivatives—recovered **0 of 126 four-task sets** (`0/1,134` runs) on shared four-cell modular weights. Spending the exact same 88 bits on **four unshared 22-bit two-cell modular networks** solved **17 sets** (`39/378` runs, `977/1,512` exact task slots) in under half the compute, stopping further width scaling of discrete shared-modulus weights. [Results and decision](results/06-trainability-cliff/README.md) · [Protocol](results/06-trainability-cliff/protocol.md)
 
 ## Experiment 5 — Matched controls, four-task ceiling and runtime cost
 

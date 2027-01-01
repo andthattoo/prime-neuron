@@ -1,0 +1,16 @@
+arm,optimizer,stored_bits,panels,zero_train_err_panels,exact_all4_panels,distinct_sets_solved,exact_individual_slots,mean_train_err,median_updates
+dense_mod_4c,random,88,378,0,0,0,224,236.62,33554416
+dense_mod_4c,anneal,88,378,0,0,0,247,199.76,33554416
+dense_mod_4c,grad_ste,88,378,0,0,0,155,272.99,33552384
+clip_bias_4c,random,88,378,0,0,0,250,188.03,33554416
+clip_bias_4c,anneal,88,378,0,0,0,469,129.94,33554416
+clip_bias_4c,grad_ste,88,378,0,0,0,293,164.45,33552384
+clip_head_4c,random,88,378,0,0,0,306,181.72,33554416
+clip_head_4c,anneal,88,378,0,0,0,548,120.63,33554416
+clip_head_4c,grad_ste,88,378,0,0,0,464,153.01,33554416
+independent_clip_22b,random,88,378,2,2,1,681,109.02,19656552
+independent_clip_22b,anneal,88,378,15,15,5,840,93.03,17132808
+independent_clip_22b,grad_ste,88,378,9,9,5,732,114.78,17950688
+independent_mod_22b,random,88,378,28,28,14,872,42.84,17260316
+independent_mod_22b,anneal,88,378,39,39,17,977,31.14,13797280
+independent_mod_22b,grad_ste,88,378,16,16,7,834,56.15,17689068

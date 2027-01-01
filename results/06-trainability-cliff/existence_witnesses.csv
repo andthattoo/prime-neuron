@@ -1,0 +1,3 @@
+task0,task1,task2,task3,max_k_on_trunk,c0,c1,c2,c3,weights_24
+parity,first,last,penultimate,4,6,9,2,0,-4 -1 -4 0 1 -3 0 0 0 0 -4 2 0 0 -4 0 -1 -1 0 0 0 0 0 0
+parity,first,last,divisible3,4,3,6,5,1,-1 -4 3 0 -1 3 0 -3 0 0 -2 -2 0 0 0 0 -4 2 0 0 0 0 0 0

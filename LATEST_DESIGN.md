@@ -31,4 +31,4 @@ For input `110` the model gives these answers.
 
 The smallest confirmed setting used all 30 nonempty words through length four and 38 random words of lengths five through seven. Each fit saw 68 examples per task. In 490 of 500 trials, all 15 separate fits passed verification on every nonempty word. Search costs depend on which prefixes have labels. The result is specific to this solver, work limit and task pool.
 
-[Matched controls and limits](results/05-matched-controls/README.md) · [Experiment 4 results](results/04-sparse/README.md) · [Sampling code](tools/sparse_fit.py) · [Dense baseline](results/03-example-fit/README.md) · [How capacity was established](results/02-selectable-moduli/README.md)
+[Trainability cliff](results/06-trainability-cliff/README.md) · [Matched controls and limits](results/05-matched-controls/README.md) · [Experiment 4 results](results/04-sparse/README.md) · [Sampling code](tools/sparse_fit.py) · [Dense baseline](results/03-example-fit/README.md) · [How capacity was established](results/02-selectable-moduli/README.md)
