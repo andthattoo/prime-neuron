@@ -1,50 +1,63 @@
-# Co-prime residue wells
+# Co-prime residue well sidecar for Transformers
 
-Instead of truncating modular arithmetic to two bits (`(z % p) & 3`) across coupled discrete weights, the current design runs **pairwise co-prime rings in parallel** on smooth unit circles with $p_m$-well attractors and trains end-to-end with **Adam and Backpropagation Through Time (BPTT)**.
+The current design pairs **local causal self-attention** with a **multi-bank co-prime residue well sidecar** that trains end-to-end by **Adam and Backpropagation Through Time (BPTT)** on smooth unit circles and compiles losslessly at inference into a **parallel associative integer scan**.
 
-Four decoupled memory cells use moduli $p = (3, 5, 7, 11)$. At training time, each cell stores a continuous angle $\theta_{m, t} \in (-\pi, \pi]$ initialized at $0$. At quantized inference (`int_wells_12b`), the entire recurrent state is four small integers $r_{m, t} \in \{0, \dots, p_m - 1\}$—**12 bits of active working memory** addressing $3 \times 5 \times 7 \times 11 = 1{,}155$ distinct states by the Chinese Remainder Theorem (CRT). Total model storage is **241 parameters** (`257` with dihedral reflections), well below the 1,000,000-parameter repository cap.
+A local sliding-window Transformer block ($W = 8$, 4 causal RoPE heads) resolves short-range token order and entity binding in the residual stream before handing hidden states $h^{(1)}_t$ to $B = 4$ parallel memory banks, each holding four decoupled co-prime rings $p = (3, 5, 7, 11)$. At training time, each ring stores a continuous angle $\theta_{b, m, t} \in (-\pi, \pi]$ initialized at $0$. At quantized parallel inference (`assoc_scan_48b`), each bank stores four small integers $r_{b, m, t} \in \{0, \dots, p_m - 1\}$ (`12` bits addressing $3 \times 5 \times 7 \times 11 = 1{,}155$ states per bank by the Chinese Remainder Theorem, or **48 bits / 6 bytes** across all four banks). Total model storage in the Experiment 8 testbed is **5,441 parameters**, well below the 1,000,000-parameter repository cap.
 
 ## How it writes and reads memory
 
-On each input token $x_t$, cell $m$ updates independently and a shared periodic readout decodes the joint residue vector:
+Between two Pre-RMSNorm Transformer blocks, each memory bank $b \in \{1, \dots, B\}$ updates from the normalized residual vector $\tilde{h}_t = \operatorname{RMSNorm}(h^{(1)}_t)$ and writes decoded residue harmonics back into the residual stream:
 
-1. **Write (rotation, circular reset gate and well contraction):**
-   - Rotate by a learned fraction of one well spacing: $\theta^{\text{rot}}_{m, t} = \theta_{m, t-1} + \frac{2\pi}{p_m}\Delta_m(x_t)$ (the non-Abelian `dihedral_wells` variant first reflects $\sin\theta_{m, t-1} \mapsto \tanh(\eta_m(x_t))\sin\theta_{m, t-1}$ on $O(2)$).
-   - Mix on the unit circle toward a learned reset angle $\alpha_m(x_t)$ with gate $g_{m, t} = \sigma(\gamma_m(x_t))$ via `atan2`, avoiding $\pm\pi$ wraparound discontinuities.
-   - Pull the resulting angle $\tilde{\theta}_{m, t}$ into the nearest discrete well $\frac{2\pi k}{p_m}$ via $\theta_{m, t} = \tilde{\theta}_{m, t} - \frac{\beta}{p_m}\sin(p_m \tilde{\theta}_{m, t})$. Because contraction runs *after* the gate, it cancels residual gate leak and damps per-step phase noise by $1 - \beta$.
-2. **Read (exact Fourier harmonics):**
-   - Emit the periodic harmonics $\bigl[\cos(h \theta_{m, t}), \sin(h \theta_{m, t})\bigr]_{h=1}^{(p_m - 1)/2}$ (`22` features across $p = (3, 5, 7, 11)$) into a small `22 → 8 → 1` `tanh` MLP.
+1. **Write (bank-shared 4-action circular router and well contraction):**
+   - One linear router per bank scores four discrete ring generators $\{+1, -1, \text{NOOP}, \text{CLR}\}$ simultaneously across all four primes in bank $b$:
+     $$p_{b, t} = \operatorname{softmax}\!\bigl((W_{\text{ctrl}, b}\tilde{h}_t + b_{\text{ctrl}, b}) / \tau\bigr)$$
+     Sharing one 4-action gate across $(3, 5, 7, 11)$ keeps the bank's CRT residues bound to the same entity, pools low-frequency gradients from $p = 3, 5$ with $p = 7, 11$, and prevents sub-well fractional steps ($|\Delta| < 0.5$) that would round to zero when quantized.
+   - Each ring $m$ mixes the rotated unit vectors $R_{\pm 2\pi / p_m} z_{b, m, t-1}$, keep vector $z_{b, m, t-1}$, and reset origin $(1, 0)$ under $p_{b, t}$, reads the angle via `atan2`, and applies post-update well contraction $\theta_{b, m, t} = \tilde{\theta}_{b, m, t} - \frac{\beta}{p_m}\sin(p_m \tilde{\theta}_{b, m, t})$ to snap out continuous distractor drift.
+   - At quantized inference, $a_{b, t} = \arg\max p_{b, t}$ maps directly to an affine transform on $\mathbb{Z}_{p_m}$, $f_t(s) = (m_t s + k_t) \bmod p_m$ with $m_t \in \{0, 1\}$ and $k_t \in \{-1, 0, +1\}$, whose composition is strictly associative and runs in **$O(\log L)$ parallel prefix depth**.
+2. **Read (Fourier harmonics into the residual stream):**
+   - Each bank emits exact periodic harmonics $\bigl[\cos(h \theta_{b, m, t}), \sin(h \theta_{b, m, t})\bigr]_{h=1}^{(p_m - 1)/2}$ (`22` features per bank) through a small `tanh` MLP back into the residual stream ($h^{(\text{mem})}_t = h^{(1)}_t + W_{\text{mem}} \psi_t$), where the upper Transformer block matches the queried entity against active banks.
 
-**What the architecture supplies:** the co-prime moduli $(3, 5, 7, 11)$, circular `atan2` gating, the annealed well-contraction schedule ($\beta: 0 \to 0.95$), zero initialization, and the harmonic basis. **What gradient descent learns:** per-token step sizes $\Delta_m(x_t)$, reset logits $\gamma_m(x_t)$, reset target angles $\alpha_m(x_t)$ (plus optional reflection logits $\eta_m(x_t)$), and the `tanh` readout weights.
+**What the architecture supplies:** local causal RoPE self-attention ahead of the sidecar, the co-prime moduli $(3, 5, 7, 11)$, bank-shared 4-action circular `atan2` gating with a `NOOP`-biased prior `(-1.2, -1.2, +1.8, -3.2)`, annealed $(\beta: 0 \to 0.95,\; \tau: 1.0 \to 0.06)$ schedules, the exact associative $\mathbb{Z}_{p_m}$ monoid scan, and the Fourier harmonic basis. **What gradient descent learns:** attention weights that parse local token order (such as `VOID ADD REG_A` vs `ADD REG_A VOID`), bank router weights $(W_{\text{ctrl}, b}, b_{\text{ctrl}, b})$ that demultiplex entities into banks and ignore chatter tokens, harmonic readout projections, and query-matching weights.
 
 ## Concrete example
 
-In discrete 12-bit execution after training on counter sequences bounded by $|C_t| \le 120$ (`INC`, `DEC`, `NOOP`, `RESET`), each converged cell snaps to unit residue steps mod $p_m$:
+Once the bank router sharpens, every token's discrete action compiles to a pair `(m, k)` on each ring $p \in (3, 5, 7, 11)$, allowing arbitrary token spans—including resets and thousands of `NOOP` chatter tokens—to be reduced in parallel via an associative prefix scan:
 
 ```python
-MODULI = (3, 5, 7, 11)  # 2 + 3 + 3 + 4 = 12 bits of active state
+MODULI = (3, 5, 7, 11)  # 12 bits per bank (1,155 CRT states); 48 bits across 4 banks
 
 
-def step_wells(state, token):
-    if token == "RESET":
-        return (0, 0, 0, 0)
-    delta = {"INC": 1, "DEC": -1, "NOOP": 0}[token]
-    return tuple((r + delta) % p for r, p in zip(state, MODULI))
+def action_to_monoid(action, p):
+    if action == "CLR":
+        return (0, 0)         # s -> (0 * s + 0) % p
+    delta = {"+1": 1, "-1": p - 1, "NOOP": 0}[action]
+    return (1, delta)         # s -> (1 * s + delta) % p
+
+
+def compose_monoid(left, right, p):
+    # Apply earlier transform `left`, then later transform `right`:
+    m_l, k_l = left
+    m_r, k_r = right
+    return (m_r * m_l, (m_r * k_l + k_r) % p)
+
+
+# Local causal attention parses "[VOID, ADD, REG_A]" -> NOOP, "[ADD, REG_A, VOID]" -> +1:
+actions = ["+1", "NOOP", "+1", "CLR", "+1", "+1", "NOOP", "-1"]
+state = []
+for p in MODULI:
+    acc = (1, 0)
+    for act in actions:
+        acc = compose_monoid(acc, action_to_monoid(act, p), p)
+    state.append(acc[1])
+print(state)  # [1, 1, 1, 1] -> exact count +1 after CLR across arbitrarily long NOOP spans
 ```
-
-Compare a matched composite bank $p = (4, 6, 8, 9)$ (`27` wells, $\operatorname{lcm} = 72$) against co-prime $p = (3, 5, 7, 11)$ (`26` wells, CRT period `1,155`) on unseen count excursions far outside the $|C_t| \le 120$ training window:
-
-| Count $C_t$ | Composite $(4, 6, 8, 9)$ residues | Co-prime $(3, 5, 7, 11)$ residues | True $C_t = 0$? | Composite aliases $0$? | Co-prime `12b` prediction |
-|---:|---|---|:---:|:---:|:---:|
-| `0` | `(0, 0, 0, 0)` | `(0, 0, 0, 0)` | Yes | — | Yes |
-| `72` | `(0, 0, 0, 0)` | `(0, 2, 2, 6)` | No | **Yes (collision)** | No |
-| `500` | `(0, 2, 4, 5)` | `(2, 0, 3, 5)` | No | No | No |
-| `720` | `(0, 0, 0, 0)` | `(0, 0, 6, 5)` | No | **Yes (collision)** | No |
-| `1154` | `(2, 2, 2, 2)` | `(2, 4, 6, 10)` | No | No | No |
-| `1155` | `(3, 3, 3, 3)` | `(0, 0, 0, 0)` | No | No | **Aliases at CRT period** |
 
 ## Measured scope and limits
 
-Trained strictly on $|C_t| \le 120$ ($L_{\text{train}} \le 256$), `coprime_wells` (`int_wells_12b`, `241` params) generalized zero-shot to **100.00%** 3-seed mean balanced accuracy at $D = 144, 216, 360, 500, 720, 1{,}000$ and **99.17%** at $D = 1{,}154$ before dropping to **51.11%** at the exact CRT boundary $D = 1{,}155$, while `gru` (`260` params) and `complex_lru` (`245` params) decayed to `52.50%` and `50.00%` by $D \ge 720$. Across $10{,}000$-step rollouts, 12-bit integer wells retained **99.38%** accuracy (`99.60%` in `fp32`), and well contraction cut $\sigma = 0.04$ phase-noise error from `16.77%` ($\beta = 0$) to `8.15%`—though `complex_lru`'s contracting eigenvalues survived additive Gaussian noise better on short $\le 350$-step intervals (`96.50%`). Pure rotations remain Abelian (`49.99%` on $S_3$ at $L = 2{,}000$); adding $O(2)$ dihedral reflections (`dihedral_wells`, `257` params) solved $S_3$ to `100.00%` (clean, noisy and 12-bit integer) on 2 of 3 seeds (`83.06%` mean vs `gru`'s `100.00%` clean / `93.17%` noisy across 3/3 seeds).
+Trained only on counts $|C_t| \le 24$ with mandatory $> W$ distractor gaps (`5,441` parameters), `sw_tf_coprime` compiled with **0.00% discrepancy** across `fp32`, `bf16_state`, sequential `int_wells_48b`, and parallel `assoc_scan_48b` across all 420 horizon rows and 144 distractor-desert rows:
 
-[Experiment 7 implementation](tools/coprime_wells.cpp) · [Experiment 7 report](results/07-coprime-wells/README.md) · [Protocol](results/07-coprime-wells/protocol.md) · [Earlier discrete designs (Experiments 1–6)](results/06-trainability-cliff/README.md)
+- **Continuous distractor resistance (`4,000` chatter tokens):** Across `4,000` continuous residual-stream distractors (`250×` the $W = 8$ window), `sw_tf_coprime` (`assoc_scan_48b`) held **75.00%** 3-seed mean balanced accuracy (`100.00%` on fully routed Seed 2), whereas removing well snapping (`sw_tf_coprime_nosnap`, $\beta = 0, \tau = 1$), Mamba/Griffin-style `sw_tf_selective_lru` (`512`-bit `fp32`), and `full_tf_only` ($O(L)$ KV cache) all collapsed to chance (**41.67%**, **50.00%**, and **50.00%**).
+- **Local order + long horizon division of labor:** Without self-attention ahead of the rings, `coprime_notf` failed order-sensitive `VOID` syntax at **52.08%** (chance), confirming that causal attention is required to resolve local non-commutative token order before writing to Abelian rings (`68.06%` snapped `sw_tf_coprime`, `83.33%` soft `sw_tf_coprime_nosnap`).
+- **Critical optimization trade-off for 1B scaling:** Cooling $\tau$ early (`58%` of training on from-scratch embeddings) produced `100.00%` zero-shot extrapolation at every depth through $D = 1{,}154$ (`48×` training horizon) on Seed 2, while freezing Seeds 0–1 after routing only one of the two registers (`75.00%–87.50%` 3-seed mean vs `91.67%` in-range for $\tau = 1$ `sw_tf_coprime_nosnap`). For 1B LLM integration, keep soft routing ($\tau = 1, \beta = 0$) until short-context entity routing converges, then run a short final $(\beta \to 0.95, \tau \to 0.05)$ snap phase to compile to the parallel integer scan.
+
+[Experiment 8 implementation](tools/transformer_sidecar.cpp) · [Experiment 8 report](results/08-transformer-sidecar/README.md) · [Protocol](results/08-transformer-sidecar/protocol.md) · [Standalone co-prime wells (Experiment 7)](results/07-coprime-wells/README.md) · [Earlier discrete designs (Experiments 1–6)](results/06-trainability-cliff/README.md)
